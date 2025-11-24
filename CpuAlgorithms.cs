@@ -7,7 +7,7 @@ namespace SchedulingSimulator
     public static class CpuAlgorithms
     {
         public static List<Proc> CloneList(List<Proc> s)
-            => s.Select(p => new Proc(p.Id, p.Arrival, p.Burst, p.Priority)).ToList();
+            => s.Select(p => new Proc(p.Id, p.Arrival, p.Burst)).ToList();
 
         public static List<Proc> RunFcfs(List<Proc> procs)
         {
@@ -77,77 +77,6 @@ namespace SchedulingSimulator
                 }
 
                 var p = available.OrderBy(p => p.Remaining).First();
-
-                if (p.Start == -1) p.Start = current;
-                if (p.Response == -1) p.Response = current - p.Arrival;
-
-                p.Slices.Add((current, current + 1));
-                p.Remaining--;
-                current++;
-
-                if (p.Remaining == 0)
-                {
-                    p.Finish = current;
-                    p.Turnaround = p.Finish - p.Arrival;
-                    p.Waiting = p.Turnaround - p.Burst;
-                    finished++;
-                }
-            }
-            return list;
-        }
-
-        public static List<Proc> RunPriorityNonPreemptive(List<Proc> procs)
-        {
-            var ready = new List<Proc>();
-            var remaining = procs.OrderBy(p => p.Arrival).ToList();
-
-            int current = 0;
-            var done = new List<Proc>();
-
-            while (remaining.Any() || ready.Any())
-            {
-                ready.AddRange(remaining.Where(p => p.Arrival <= current));
-                remaining.RemoveAll(p => p.Arrival <= current);
-
-                if (!ready.Any())
-                {
-                    current = remaining.First().Arrival;
-                    continue;
-                }
-
-                // Lower number = Higher priority usually, but let's assume standard convention:
-                // If user didn't specify, we'll assume smaller int = higher priority.
-                var p = ready.OrderBy(p => p.Priority).First();
-                ready.Remove(p);
-
-                p.Start = current;
-                p.Response = current - p.Arrival;
-                p.Slices.Add((current, current + p.Burst));
-                current += p.Burst;
-                p.Finish = current;
-                p.Turnaround = p.Finish - p.Arrival;
-                p.Waiting = p.Turnaround - p.Burst;
-                done.Add(p);
-            }
-            return done;
-        }
-
-        public static List<Proc> RunPriorityPreemptive(List<Proc> procs)
-        {
-            int current = 0;
-            int finished = 0;
-            var list = procs.OrderBy(p => p.Arrival).ToList();
-
-            while (finished < list.Count)
-            {
-                var available = list.Where(p => p.Arrival <= current && p.Remaining > 0).ToList();
-                if (!available.Any())
-                {
-                    current = list.Where(p => p.Remaining > 0).Min(p => p.Arrival);
-                    continue;
-                }
-
-                var p = available.OrderBy(p => p.Priority).First();
 
                 if (p.Start == -1) p.Start = current;
                 if (p.Response == -1) p.Response = current - p.Arrival;

@@ -12,3 +12,4 @@ C:\Users\Sean\Documents\Antigavity\SchedulingSimulator\obj\Debug\net8.0-windows\
 C:\Users\Sean\Documents\Antigavity\SchedulingSimulator\obj\Debug\net8.0-windows\SchedulingSimulator.pdb
 C:\Users\Sean\Documents\Antigavity\SchedulingSimulator\obj\Debug\net8.0-windows\SchedulingSimulator.genruntimeconfig.cache
 C:\Users\Sean\Documents\Antigavity\SchedulingSimulator\obj\Debug\net8.0-windows\ref\SchedulingSimulator.dll
+C:\Users\Sean\Documents\Antigavity\SchedulingSimulator\obj\Debug\net8.0-windows\SchedulingSimulator.sourcelink.json
