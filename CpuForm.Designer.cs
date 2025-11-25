@@ -26,6 +26,8 @@ namespace SchedulingSimulator
             this.btnCpuClear = new System.Windows.Forms.Button();
             this.btnCpuCalculate = new System.Windows.Forms.Button();
             this.btnCpuAdd = new System.Windows.Forms.Button();
+            this.cmbCpuTimeUnit = new System.Windows.Forms.ComboBox();
+            this.lblCpuTimeUnit = new System.Windows.Forms.Label();
             this.numCpuQuantum = new System.Windows.Forms.NumericUpDown();
             this.lblCpuQuantum = new System.Windows.Forms.Label();
             this.cmbCpuAlg = new System.Windows.Forms.ComboBox();
@@ -105,6 +107,8 @@ namespace SchedulingSimulator
             this.grpCpuInput.Controls.Add(this.btnCpuClear);
             this.grpCpuInput.Controls.Add(this.btnCpuCalculate);
             this.grpCpuInput.Controls.Add(this.btnCpuAdd);
+            this.grpCpuInput.Controls.Add(this.cmbCpuTimeUnit);
+            this.grpCpuInput.Controls.Add(this.lblCpuTimeUnit);
             this.grpCpuInput.Controls.Add(this.numCpuQuantum);
             this.grpCpuInput.Controls.Add(this.lblCpuQuantum);
             this.grpCpuInput.Controls.Add(this.cmbCpuAlg);
@@ -152,6 +156,29 @@ namespace SchedulingSimulator
             this.btnCpuAdd.Text = "Add Process";
             this.btnCpuAdd.UseVisualStyleBackColor = true;
             this.btnCpuAdd.Click += new System.EventHandler(this.btnCpuAdd_Click);
+            // 
+            // cmbCpuTimeUnit
+            // 
+            this.cmbCpuTimeUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbCpuTimeUnit.FormattingEnabled = true;
+            this.cmbCpuTimeUnit.Items.AddRange(new object[] {
+            "Milliseconds",
+            "Seconds",
+            "Minutes",
+            "Hours"});
+            this.cmbCpuTimeUnit.Location = new System.Drawing.Point(620, 40);
+            this.cmbCpuTimeUnit.Name = "cmbCpuTimeUnit";
+            this.cmbCpuTimeUnit.Size = new System.Drawing.Size(100, 23);
+            this.cmbCpuTimeUnit.TabIndex = 15;
+            // 
+            // lblCpuTimeUnit
+            // 
+            this.lblCpuTimeUnit.AutoSize = true;
+            this.lblCpuTimeUnit.Location = new System.Drawing.Point(550, 43);
+            this.lblCpuTimeUnit.Name = "lblCpuTimeUnit";
+            this.lblCpuTimeUnit.Size = new System.Drawing.Size(61, 15);
+            this.lblCpuTimeUnit.TabIndex = 16;
+            this.lblCpuTimeUnit.Text = "Time Unit:";
             // 
             // numCpuQuantum
             // 
@@ -314,5 +341,7 @@ namespace SchedulingSimulator
         private System.Windows.Forms.Label lblCpuArrival;
         private System.Windows.Forms.TextBox txtCpuPid;
         private System.Windows.Forms.Label lblCpuPid;
+        private System.Windows.Forms.ComboBox cmbCpuTimeUnit;
+        private System.Windows.Forms.Label lblCpuTimeUnit;
     }
 }

@@ -24,6 +24,8 @@ namespace SchedulingSimulator
             this.rtbDiskPath = new System.Windows.Forms.RichTextBox();
             this.panelDiskGantt = new System.Windows.Forms.Panel();
             this.grpDiskInput = new System.Windows.Forms.GroupBox();
+            this.numDiskSize = new System.Windows.Forms.NumericUpDown();
+            this.lblDiskSize = new System.Windows.Forms.Label();
             this.btnDiskClear = new System.Windows.Forms.Button();
             this.btnDiskCalculate = new System.Windows.Forms.Button();
             this.btnDiskRemove = new System.Windows.Forms.Button();
@@ -41,6 +43,7 @@ namespace SchedulingSimulator
             this.grpDiskResults.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiskSteps)).BeginInit();
             this.grpDiskInput.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numDiskSize)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numDiskRequest)).BeginInit();
             this.grpDiskDirection.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.numDiskHead)).BeginInit();
@@ -114,6 +117,8 @@ namespace SchedulingSimulator
             // 
             // grpDiskInput
             // 
+            this.grpDiskInput.Controls.Add(this.numDiskSize);
+            this.grpDiskInput.Controls.Add(this.lblDiskSize);
             this.grpDiskInput.Controls.Add(this.btnDiskClear);
             this.grpDiskInput.Controls.Add(this.btnDiskCalculate);
             this.grpDiskInput.Controls.Add(this.btnDiskRemove);
@@ -141,8 +146,35 @@ namespace SchedulingSimulator
             this.btnDiskClear.TabIndex = 11;
             this.btnDiskClear.Text = "Clear All";
             this.btnDiskClear.UseVisualStyleBackColor = true;
+            this.btnDiskClear.UseVisualStyleBackColor = true;
             this.btnDiskClear.Click += new System.EventHandler(this.btnDiskClear_Click);
             // 
+            // numDiskSize
+            // 
+            this.numDiskSize.Location = new System.Drawing.Point(730, 40);
+            this.numDiskSize.Maximum = new decimal(new int[] {
+            -1,
+            2147483647,
+            0,
+            0});
+            this.numDiskSize.Name = "numDiskSize";
+            this.numDiskSize.Size = new System.Drawing.Size(100, 23);
+            this.numDiskSize.TabIndex = 12;
+            this.numDiskSize.Value = new decimal(new int[] {
+            200,
+            0,
+            0,
+            0});
+            // 
+            // lblDiskSize
+            // 
+            this.lblDiskSize.AutoSize = true;
+            this.lblDiskSize.Location = new System.Drawing.Point(730, 20);
+            this.lblDiskSize.Name = "lblDiskSize";
+            this.lblDiskSize.Size = new System.Drawing.Size(55, 15);
+            this.lblDiskSize.TabIndex = 13;
+            this.lblDiskSize.Text = "Disk Size:";
+            //  
             // btnDiskCalculate
             // 
             this.btnDiskCalculate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point);
@@ -187,8 +219,8 @@ namespace SchedulingSimulator
             // 
             this.numDiskRequest.Location = new System.Drawing.Point(350, 42);
             this.numDiskRequest.Maximum = new decimal(new int[] {
-            199,
-            0,
+            -1,
+            2147483647,
             0,
             0});
             this.numDiskRequest.Name = "numDiskRequest";
@@ -202,7 +234,7 @@ namespace SchedulingSimulator
             this.lblDiskRequest.Name = "lblDiskRequest";
             this.lblDiskRequest.Size = new System.Drawing.Size(94, 15);
             this.lblDiskRequest.TabIndex = 5;
-            this.lblDiskRequest.Text = "Request (0-199):";
+            this.lblDiskRequest.Text = "Request:";
             // 
             // grpDiskDirection
             // 
@@ -267,8 +299,8 @@ namespace SchedulingSimulator
             // 
             this.numDiskHead.Location = new System.Drawing.Point(120, 42);
             this.numDiskHead.Maximum = new decimal(new int[] {
-            199,
-            0,
+            -1,
+            2147483647,
             0,
             0});
             this.numDiskHead.Name = "numDiskHead";
@@ -303,6 +335,7 @@ namespace SchedulingSimulator
             ((System.ComponentModel.ISupportInitialize)(this.dgvDiskSteps)).EndInit();
             this.grpDiskInput.ResumeLayout(false);
             this.grpDiskInput.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numDiskSize)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numDiskRequest)).EndInit();
             this.grpDiskDirection.ResumeLayout(false);
             this.grpDiskDirection.PerformLayout();
@@ -334,5 +367,7 @@ namespace SchedulingSimulator
         private System.Windows.Forms.Label lblDiskAlg;
         private System.Windows.Forms.NumericUpDown numDiskHead;
         private System.Windows.Forms.Label lblDiskHead;
+        private System.Windows.Forms.NumericUpDown numDiskSize;
+        private System.Windows.Forms.Label lblDiskSize;
     }
 }

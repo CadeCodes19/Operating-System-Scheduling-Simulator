@@ -8,8 +8,9 @@ namespace SchedulingSimulator
 {
     public partial class DiskForm : Form
     {
-        private List<int> _diskRequests = new List<int>();
-        private List<int> _diskPath = new List<int>();
+        private List<long> _diskRequests = new List<long>();
+        private List<long> _diskPath = new List<long>();
+        private long _currentDiskSize = 200;
 
         public DiskForm()
         {
@@ -29,7 +30,7 @@ namespace SchedulingSimulator
 
         private void btnDiskAdd_Click(object sender, EventArgs e)
         {
-            int req = (int)numDiskRequest.Value;
+            long req = (long)numDiskRequest.Value;
             _diskRequests.Add(req);
             lstDiskRequests.Items.Add(req);
         }
@@ -72,10 +73,12 @@ namespace SchedulingSimulator
             }
 
             string alg = cmbDiskAlg.SelectedItem.ToString();
-            int head = (int)numDiskHead.Value;
+            long head = (long)numDiskHead.Value;
+            long diskSize = (long)numDiskSize.Value;
+            _currentDiskSize = diskSize;
             string dir = radDiskRight.Checked ? "right" : "left";
 
-            var result = DiskAlgorithms.RunDiskAlgorithm(alg, head, _diskRequests, dir);
+            var result = DiskAlgorithms.RunDiskAlgorithm(alg, head, _diskRequests, dir, diskSize);
 
             _diskPath = result.Path;
             rtbDiskPath.Text = string.Join(" -> ", result.Path);
@@ -105,7 +108,7 @@ namespace SchedulingSimulator
 
             g.DrawLine(Pens.Black, xOffset, yOffset, xOffset + w, yOffset);
             g.DrawString("0", this.Font, Brushes.Black, xOffset, yOffset - 15);
-            g.DrawString("199", this.Font, Brushes.Black, xOffset + w - 20, yOffset - 15);
+            g.DrawString((_currentDiskSize - 1).ToString(), this.Font, Brushes.Black, xOffset + w - 20, yOffset - 15);
 
             float stepHeight = (float)h / _diskPath.Count;
             if (stepHeight < 10) stepHeight = 10;
@@ -114,8 +117,8 @@ namespace SchedulingSimulator
 
             for (int i = 0; i < _diskPath.Count; i++)
             {
-                float val = _diskPath[i];
-                float x = xOffset + (val / 199.0f * w);
+                long val = _diskPath[i];
+                float x = xOffset + ((float)val / (_currentDiskSize - 1) * w);
                 float y = yOffset + (i * stepHeight) + 10;
 
                 points[i] = new PointF(x, y);

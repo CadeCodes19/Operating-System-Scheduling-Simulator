@@ -6,21 +6,21 @@ namespace SchedulingSimulator
 {
     public static class DiskAlgorithms
     {
-        public static (List<int> Path, List<(int From, int To, int Dist)> Steps, int Total, double Average)
-            RunDiskAlgorithm(string algName, int head, List<int> req, string dir)
+        public static (List<long> Path, List<(long From, long To, long Dist)> Steps, long Total, double Average)
+            RunDiskAlgorithm(string algName, long head, List<long> req, string dir, long diskSize)
         {
-            var path = new List<int> { head };
-            var steps = new List<(int From, int To, int Dist)>();
+            var path = new List<long> { head };
+            var steps = new List<(long From, long To, long Dist)>();
 
-            void MoveTo(int from, int to)
+            void MoveTo(long from, long to)
             {
-                int dist = Math.Abs(from - to);
+                long dist = Math.Abs(from - to);
                 steps.Add((from, to, dist));
                 path.Add(to);
             }
 
             // Work on a copy so caller's list is safe.
-            var r = new List<int>(req);
+            var r = new List<long>(req);
 
             if (algName == "FCFS")
             {
@@ -28,11 +28,11 @@ namespace SchedulingSimulator
             }
             else if (algName == "SSTF")
             {
-                var pending = new List<int>(r);
+                var pending = new List<long>(r);
                 while (pending.Count > 0)
                 {
-                    int cur = path[^1];
-                    int next = pending.OrderBy(x => Math.Abs(x - cur)).First();
+                    long cur = path[^1];
+                    long next = pending.OrderBy(x => Math.Abs(x - cur)).First();
                     pending.Remove(next);
                     MoveTo(cur, next);
                 }
@@ -46,7 +46,7 @@ namespace SchedulingSimulator
                 if (right)
                 {
                     foreach (var x in rightList) MoveTo(path[^1], x);
-                    MoveTo(path[^1], 199);
+                    MoveTo(path[^1], diskSize - 1);
                     foreach (var x in left) MoveTo(path[^1], x);
                 }
                 else
@@ -65,7 +65,7 @@ namespace SchedulingSimulator
                 if (right)
                 {
                     foreach (var x in rightList) MoveTo(path[^1], x);
-                    MoveTo(path[^1], 199);
+                    MoveTo(path[^1], diskSize - 1);
                     MoveTo(path[^1], 0);
                     foreach (var x in left) MoveTo(path[^1], x);
                 }
@@ -73,7 +73,7 @@ namespace SchedulingSimulator
                 {
                     foreach (var x in left.OrderByDescending(x => x)) MoveTo(path[^1], x);
                     MoveTo(path[^1], 0);
-                    MoveTo(path[^1], 199);
+                    MoveTo(path[^1], diskSize - 1);
                     foreach (var x in rightList) MoveTo(path[^1], x);
                 }
             }
@@ -120,7 +120,7 @@ namespace SchedulingSimulator
                 }
             }
 
-            int total = steps.Sum(s => s.Dist);
+            long total = steps.Sum(s => s.Dist);
             double avg = req.Count > 0 ? (double)total / req.Count : 0.0;
 
             return (path, steps, total, avg);

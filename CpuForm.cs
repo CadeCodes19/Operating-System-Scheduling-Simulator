@@ -16,6 +16,7 @@ namespace SchedulingSimulator
         {
             InitializeComponent();
             cmbCpuAlg.SelectedIndex = 0;
+            cmbCpuTimeUnit.SelectedIndex = 0;
             SetupCpuGrid();
         }
 
@@ -121,12 +122,19 @@ namespace SchedulingSimulator
 
             if (_cpuResults.Count > 0)
             {
-                lblCpuAvgTurn.Text = $"Average Turnaround Time: {totalTurn / _cpuResults.Count:F2}";
-                lblCpuAvgWait.Text = $"Average Waiting Time: {totalWait / _cpuResults.Count:F2}";
+                string unit = "ms";
+                if (cmbCpuTimeUnit.SelectedItem != null)
+                {
+                    unit = cmbCpuTimeUnit.SelectedItem.ToString();
+                }
+
+                lblCpuAvgTurn.Text = $"Average Turnaround Time: {FormatTime(totalTurn / _cpuResults.Count, unit)}";
+                lblCpuAvgWait.Text = $"Average Waiting Time: {FormatTime(totalWait / _cpuResults.Count, unit)}";
             }
 
             panelCpuGantt.Invalidate();
         }
+        
 
         private void panelCpuGantt_Paint(object sender, PaintEventArgs e)
         {
@@ -138,15 +146,36 @@ namespace SchedulingSimulator
             int height = 40;
             int scale = 20;
 
-            var slices = new List<(string id, int start, int end)>();
+            var rawSlices = new List<(string id, int start, int end)>();
             foreach (var p in _cpuResults)
             {
                 foreach (var s in p.Slices)
                 {
-                    slices.Add((p.Id, s.start, s.end));
+                    rawSlices.Add((p.Id, s.start, s.end));
                 }
             }
-            slices = slices.OrderBy(s => s.start).ToList();
+            rawSlices = rawSlices.OrderBy(s => s.start).ToList();
+
+            var slices = new List<(string id, int start, int end)>();
+            if (rawSlices.Count > 0)
+            {
+                var current = rawSlices[0];
+                for (int i = 1; i < rawSlices.Count; i++)
+                {
+                    var next = rawSlices[i];
+                    if (next.id == current.id && next.start == current.end)
+                    {
+                        // Merge
+                        current = (current.id, current.start, next.end);
+                    }
+                    else
+                    {
+                        slices.Add(current);
+                        current = next;
+                    }
+                }
+                slices.Add(current);
+            }
 
             foreach (var s in slices)
             {
@@ -156,7 +185,12 @@ namespace SchedulingSimulator
                 g.FillRectangle(Brushes.LightBlue, rect);
                 g.DrawRectangle(Pens.Black, rect);
                 
-                g.DrawString(s.id, this.Font, Brushes.Black, rect.X + 2, rect.Y + 12);
+                // Center text
+                SizeF textSize = g.MeasureString(s.id, this.Font);
+                float textX = rect.X + (rect.Width - textSize.Width) / 2;
+                float textY = rect.Y + (rect.Height - textSize.Height) / 2;
+
+                g.DrawString(s.id, this.Font, Brushes.Black, textX, textY);
                 g.DrawString(s.start.ToString(), this.Font, Brushes.Black, rect.X, rect.Y + height + 2);
             }
 
@@ -166,6 +200,72 @@ namespace SchedulingSimulator
                 int finalX = x + (last.end * scale);
                 g.DrawString(last.end.ToString(), this.Font, Brushes.Black, finalX, y + height + 2);
             }
+        }
+
+        private string FormatTime(double value, string unit)
+        {
+            // value is in the 'unit' units.
+            // We want to break it down into smaller units, but not larger ones than 'unit'.
+            
+            List<string> parts = new List<string>();
+            double remainder = value;
+
+            if (unit == "Hours")
+            {
+                int h = (int)remainder;
+                remainder = (remainder - h) * 60;
+                parts.Add($"{h}h");
+                
+                int m = (int)remainder;
+                remainder = (remainder - m) * 60;
+                parts.Add($"{m}m");
+
+                int s = (int)remainder;
+                remainder = (remainder - s) * 1000;
+                parts.Add($"{s}s");
+
+                int ms = (int)Math.Round(remainder);
+                parts.Add($"{ms}ms");
+            }
+            else if (unit == "Minutes")
+            {
+                int m = (int)remainder;
+                remainder = (remainder - m) * 60;
+                parts.Add($"{m}m");
+
+                int s = (int)remainder;
+                remainder = (remainder - s) * 1000;
+                parts.Add($"{s}s");
+
+                int ms = (int)Math.Round(remainder);
+                parts.Add($"{ms}ms");
+            }
+            else if (unit == "Seconds")
+            {
+                int s = (int)remainder;
+                remainder = (remainder - s) * 1000;
+                parts.Add($"{s}s");
+
+                int ms = (int)Math.Round(remainder);
+                parts.Add($"{ms}ms");
+            }
+            else // Milliseconds or default
+            {
+                parts.Add($"{value:F2}ms");
+            }
+
+            // Filter out zero parts? The prompt says "show hours, minutes, seconds..." 
+            // which might imply showing them even if zero, OR just the available slots.
+            // "Mixed units" usually hides zero parts, e.g. "1h 30s" (0m).
+            // But "show hours, minutes..." could be interpreted as a fixed format.
+            // Given "mixed units" in the first sentence, I will hide trailing zeros or keep it clean.
+            // However, "1h 0m 0s 0ms" is very verbose.
+            // Let's stick to showing non-zero parts, BUT if the user explicitly asked for the list, 
+            // maybe they want the precision.
+            // "If the user selects hours, show hours, minutes, seconds, and milliseconds."
+            // I will show all parts to be safe and strictly compliant.
+            
+            return string.Join(" ", parts);
         }
     }
 }

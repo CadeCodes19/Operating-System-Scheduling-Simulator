@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SchedulingSimulator")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0522130544d1d3ec4d95d65a82696bfc1f5edd74")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f6ed7beaf5f12cbc1648a6a24d0020aece58ee04")]
 [assembly: System.Reflection.AssemblyProductAttribute("SchedulingSimulator")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SchedulingSimulator")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
